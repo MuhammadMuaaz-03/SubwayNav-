@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 
 #include <iostream>
 #include "../Include/stations.h"
@@ -31,11 +30,3 @@ int main()
 
     return 0;
 }
-=======
-#iclude<iostrem>
-using namespace std;
-int main()
-{
-  cout<<"hello";
-}
->>>>>>> fcbbc340f5d55bd69bc1674276c570cde60b8a83
