@@ -1,32 +1,95 @@
 
 #include <iostream>
-#include "../Include/stations.h"
+#include "../Include/graph.h"
 
 using namespace std;
 
+void loadStations(Graph &metro)
+{
+    // RED LINE
+    metro.addStation(1, "Harbor");
+    metro.addStation(2, "Central");
+    metro.addStation(3, "Museum");
+    metro.addStation(4, "City Hall");
+    metro.addStation(5, "Airport");
+
+    // BLUE LINE
+    metro.addStation(6, "College");
+    metro.addStation(7, "Library");
+    metro.addStation(8, "Hospital");
+    metro.addStation(9, "Stadium");
+    metro.addStation(10, "Tech Park");
+
+    // GREEN LINE
+    metro.addStation(11, "Old Town");
+    metro.addStation(12, "Market");
+    metro.addStation(13, "Zoo");
+    metro.addStation(14, "Riverside");
+    metro.addStation(15, "Garden");
+
+    // ORANGE LINE
+    metro.addStation(16, "Lakeview");
+    metro.addStation(17, "Terminal");
+    metro.addStation(18, "Port");
+    metro.addStation(19, "Bazaar");
+    metro.addStation(20, "Hilltop");
+}
+
+void loadMetroLines(Graph &metro)
+{
+    // RED LINE
+    metro.addConnection(1, 2, 2.5, 5, 1);
+    metro.addConnection(2, 3, 3.0, 6, 1);
+    metro.addConnection(3, 4, 2.0, 4, 1);
+    metro.addConnection(4, 5, 6.0, 10, 1);
+
+    // BLUE LINE
+    metro.addConnection(6, 7, 1.8, 4, 1);
+    metro.addConnection(7, 8, 2.4, 5, 1);
+    metro.addConnection(8, 9, 2.1, 4, 1);
+    metro.addConnection(9, 10, 3.2, 6, 1);
+
+    // GREEN LINE
+    metro.addConnection(11, 12, 2.0, 4, 1);
+    metro.addConnection(12, 13, 1.6, 3, 1);
+    metro.addConnection(13, 14, 2.3, 5, 1);
+    metro.addConnection(14, 15, 2.7, 5, 1);
+
+    // ORANGE LINE
+    metro.addConnection(16, 17, 1.7, 4, 1);
+    metro.addConnection(17, 18, 2.0, 4, 1);
+    metro.addConnection(18, 19, 1.5, 3, 1);
+    metro.addConnection(19, 20, 1.9, 4, 1);
+}
+
+void loadWalkingRoutes(Graph &metro)
+{
+    metro.addConnection(1, 6, 0.6, 8, 2);
+    metro.addConnection(3, 8, 0.4, 5, 2);
+    metro.addConnection(5, 10, 0.8, 10, 2);
+    metro.addConnection(11, 16, 0.7, 9, 2);
+    metro.addConnection(13, 18, 0.5, 7, 2);
+}
+
 int main()
 {
-    Station testStation;
+    Graph metro;
 
-    testStation.id = 1;
-    testStation.name = "Central";
-    testStation.isOpen = true;
-    testStation.head = nullptr;
+    loadStations(metro);
+    loadMetroLines(metro);
+    loadWalkingRoutes(metro);
 
-    cout << "================================\n";
+    cout << "\n================================\n";
     cout << "       SUBWAYNAV SYSTEM\n";
     cout << "================================\n";
 
-    cout << "Station ID: " << testStation.id << endl;
-    cout << "Station Name: " << testStation.name << endl;
-    cout << "Station Status: ";
+    cout << "\nTotal Stations: "
+         << metro.getStationCount() << endl;
 
-    if (testStation.isOpen)
-        cout << "Open";
-    else
-        cout << "Closed";
+    metro.displayStations();
+    metro.displayConnections();
 
-    cout << endl;
+    cout << "\nSubwayNav Network Loaded Successfully!\n";
 
     return 0;
 }
