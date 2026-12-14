@@ -1,3 +1,4 @@
+
 #ifndef GRAPH_H
 #define GRAPH_H
 
@@ -16,6 +17,7 @@ private:
 
 public:
     Graph();
+    ~Graph();
 
     void addStation(int id, string name);
 
@@ -23,8 +25,9 @@ public:
                        double distance, double time, int mode);
 
     void displayStations();
-
     void displayConnections();
+
+    int getStationCount();
 };
 
 #endif
