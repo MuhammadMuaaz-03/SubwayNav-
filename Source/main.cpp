@@ -1,7 +1,7 @@
 
 #include <iostream>
 #include "../Include/graph.h"
-
+#include "../Include/booking.h"
 using namespace std;
 
 void loadStations(Graph &metro)
@@ -74,6 +74,7 @@ void loadWalkingRoutes(Graph &metro)
 int main()
 {
     Graph metro;
+    BookingSystem bookingSystem;
 
     loadStations(metro);
     loadMetroLines(metro);
@@ -89,70 +90,145 @@ int main()
     metro.displayStations();
     metro.displayConnections();
 
-    
-int adminChoice;
-int stationID;
-string reason;
+    int adminChoice;
+    int stationID;
+    string reason;
 
-cout << "\n========== ADMIN PANEL ==========\n";
-cout << "1. Close Station\n";
-cout << "2. Reopen Station\n";
-cout << "3. Display Station Status\n";
-cout << "0. Skip Admin Panel\n";
-cout << "Enter choice: ";
+    cout << "\n========== ADMIN PANEL ==========\n";
+    cout << "1. Close Station\n";
+    cout << "2. Reopen Station\n";
+    cout << "3. Display Station Status\n";
+    cout << "0. Skip Admin Panel\n";
+    cout << "Enter choice: ";
 
-cin >> adminChoice;
+    cin >> adminChoice;
 
-if (adminChoice == 1)
-{
-    cout << "Enter Station ID to close: ";
-    cin >> stationID;
+    if (adminChoice == 1)
+    {
+        cout << "Enter Station ID to close: ";
+        cin >> stationID;
 
-    cin.ignore();
+        cin.ignore();
 
-    cout << "Enter closure reason: ";
-    getline(cin, reason);
+        cout << "Enter closure reason: ";
+        getline(cin, reason);
 
-    metro.closeStation(stationID, reason);
-}
-else if (adminChoice == 2)
-{
-    cout << "Enter Station ID to reopen: ";
-    cin >> stationID;
+        metro.closeStation(stationID, reason);
+    }
+    else if (adminChoice == 2)
+    {
+        cout << "Enter Station ID to reopen: ";
+        cin >> stationID;
 
-    metro.openStation(stationID);
-}
-else if (adminChoice == 3)
-{
-    metro.displayStationStatus();
-}
-else if (adminChoice != 0)
-{
-    cout << "Invalid choice!\n";
-}
-
-
+        metro.openStation(stationID);
+    }
+    else if (adminChoice == 3)
+    {
+        metro.displayStationStatus();
+    }
+    else if (adminChoice != 0)
+    {
+        cout << "Invalid choice!\n";
+    }
 
     int startID, endID, choice;
+
     cout << "\n========== ROUTE FINDER ==========\n";
     cout << "Enter Starting Station ID: ";
     cin >> startID;
+
     cout << "Enter Destination Station ID: ";
     cin >> endID;
+
     cout << "\nInclude Pedestrian Routes?\n";
     cout << "1. Yes\n";
     cout << "0. No\n";
     cout << "Enter choice: ";
     cin >> choice;
+
     if (choice != 0 && choice != 1)
-{
-    cout << "Invalid choice!\n";
-}
+    {
+        cout << "Invalid choice!\n";
+    }
     else
-{
-    metro.shortestPath(startID, endID, choice == 1);
-}
+    {
+        metro.shortestPath(startID, endID, choice == 1);
+    }
+
     cout << "\nSubwayNav Network Loaded Successfully!\n";
+
+    // SEAT BOOKING SYSTEM
+
+    int bookingChoice;
+    int passengerID;
+    int fromStation;
+    int toStation;
+    int seatNumber;
+    int bookingID;
+
+    do
+    {
+        cout << "\n========== SUBWAYNAV BOOKING ==========\n";
+        cout << "1. View Available Seats\n";
+        cout << "2. Book a Seat\n";
+        cout << "3. Cancel Booking\n";
+        cout << "4. Display All Bookings\n";
+        cout << "0. Exit Booking System\n";
+
+        cout << "Enter choice: ";
+        cin >> bookingChoice;
+
+        switch (bookingChoice)
+        {
+            case 1:
+                cout << "Enter starting station ID: ";
+                cin >> fromStation;
+
+                cout << "Enter destination station ID: ";
+                cin >> toStation;
+
+                bookingSystem.displayAvailableSeats(fromStation, toStation);
+                break;
+
+            case 2:
+                cout << "Enter Passenger ID: ";
+                cin >> passengerID;
+
+                cout << "Enter starting station ID: ";
+                cin >> fromStation;
+
+                cout << "Enter destination station ID: ";
+                cin >> toStation;
+
+                bookingSystem.displayAvailableSeats(fromStation, toStation);
+
+                cout << "Enter seat number: ";
+                cin >> seatNumber;
+
+                bookingSystem.bookSeat(passengerID, fromStation,
+                                       toStation, seatNumber);
+                break;
+
+            case 3:
+                cout << "Enter Booking ID: ";
+                cin >> bookingID;
+
+                bookingSystem.cancelBooking(bookingID);
+                break;
+
+            case 4:
+                bookingSystem.displayBookings();
+                break;
+
+            case 0:
+                cout << "Leaving booking system...\n";
+                break;
+
+            default:
+                cout << "Invalid choice!\n";
+        }
+
+    } while (bookingChoice != 0);
 
     return 0;
 }
