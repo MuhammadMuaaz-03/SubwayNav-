@@ -89,6 +89,50 @@ int main()
     metro.displayStations();
     metro.displayConnections();
 
+    
+int adminChoice;
+int stationID;
+string reason;
+
+cout << "\n========== ADMIN PANEL ==========\n";
+cout << "1. Close Station\n";
+cout << "2. Reopen Station\n";
+cout << "3. Display Station Status\n";
+cout << "0. Skip Admin Panel\n";
+cout << "Enter choice: ";
+
+cin >> adminChoice;
+
+if (adminChoice == 1)
+{
+    cout << "Enter Station ID to close: ";
+    cin >> stationID;
+
+    cin.ignore();
+
+    cout << "Enter closure reason: ";
+    getline(cin, reason);
+
+    metro.closeStation(stationID, reason);
+}
+else if (adminChoice == 2)
+{
+    cout << "Enter Station ID to reopen: ";
+    cin >> stationID;
+
+    metro.openStation(stationID);
+}
+else if (adminChoice == 3)
+{
+    metro.displayStationStatus();
+}
+else if (adminChoice != 0)
+{
+    cout << "Invalid choice!\n";
+}
+
+
+
     cout << "\nSubwayNav Network Loaded Successfully!\n";
 
     return 0;

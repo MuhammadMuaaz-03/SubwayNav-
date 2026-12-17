@@ -134,3 +134,79 @@ int Graph::getStationCount()
 {
     return stationCount;
 }
+
+
+void Graph::closeStation(int id, string reason)
+{
+    int index = findStationIndex(id);
+
+    if (index == -1)
+    {
+        cout << "Station not found!\n";
+        return;
+    }
+
+    if (!stations[index].isOpen)
+    {
+        cout << "Station is already closed!\n";
+        return;
+    }
+
+    if (reason.empty())
+    {
+        cout << "Closure reason cannot be empty!\n";
+        return;
+    }
+
+    stations[index].isOpen = false;
+    stations[index].closureReason = reason;
+
+    cout << stations[index].name
+         << " has been closed successfully!\n";
+}
+
+void Graph::openStation(int id)
+{
+    int index = findStationIndex(id);
+
+    if (index == -1)
+    {
+        cout << "Station not found!\n";
+        return;
+    }
+
+    if (stations[index].isOpen)
+    {
+        cout << "Station is already open!\n";
+        return;
+    }
+
+    stations[index].isOpen = true;
+    stations[index].closureReason = "";
+
+    cout << stations[index].name
+         << " has been reopened successfully!\n";
+}
+
+void Graph::displayStationStatus()
+{
+    cout << "\n========== STATION STATUS ==========\n";
+
+    for (int i = 0; i < stationCount; i++)
+    {
+        cout << "\nID: " << stations[i].id;
+        cout << "\nName: " << stations[i].name;
+
+        if (stations[i].isOpen)
+        {
+            cout << "\nStatus: OPEN\n";
+        }
+        else
+        {
+            cout << "\nStatus: CLOSED";
+            cout << "\nReason: "
+                 << stations[i].closureReason << endl;
+        }
+    }
+}
+

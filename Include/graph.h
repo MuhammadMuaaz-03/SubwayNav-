@@ -28,6 +28,10 @@ public:
     void displayConnections();
 
     int getStationCount();
+
+    void closeStation(int id, string reason);
+    void openStation(int id);
+    void displayStationStatus();
 };
 
 #endif
