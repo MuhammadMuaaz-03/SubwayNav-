@@ -88,7 +88,6 @@ int main()
 
     metro.displayStations();
     metro.displayConnections();
-<<<<<<< HEAD
 
     
 int adminChoice;
@@ -134,7 +133,6 @@ else if (adminChoice != 0)
 
 
 
-=======
     int startID, endID, choice;
     cout << "\n========== ROUTE FINDER ==========\n";
     cout << "Enter Starting Station ID: ";
@@ -154,7 +152,6 @@ else if (adminChoice != 0)
 {
     metro.shortestPath(startID, endID, choice == 1);
 }
->>>>>>> 7653b968faa1e8efa2a8904c2305d6afd3cfbc21
     cout << "\nSubwayNav Network Loaded Successfully!\n";
 
     return 0;
