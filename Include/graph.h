@@ -23,7 +23,7 @@ public:
 
     void addConnection(int from, int to,
                        double distance, double time, int mode);
-
+    void shortestPath(int startID, int endID, bool includeWalking);
     void displayStations();
     void displayConnections();
 
