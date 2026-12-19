@@ -3,6 +3,7 @@
 #include <string>
 #include "../Include/graph.h"
 #include "../Include/booking.h"
+#include "../Include/tree.h"
 using namespace std;
 
 // Load all stations
@@ -68,10 +69,13 @@ void loadWalkingRoutes(Graph &metro)
 }
 
 // Admin panel
-void adminMenu(Graph &metro, BookingSystem &bookingSystem)
+
+void adminMenu(Graph &metro, BookingSystem &bookingSystem,
+               StationTree &stationTree)
 {
     int choice;
     int stationID;
+    int id;
     string reason;
 
     do
@@ -81,6 +85,9 @@ void adminMenu(Graph &metro, BookingSystem &bookingSystem)
         cout << "2. Reopen Station\n";
         cout << "3. Display Station Status\n";
         cout << "4. View All Bookings\n";
+        cout << "5. Search Station Using BST\n";
+        cout << "6. Display Stations (Inorder)\n";
+        cout << "7. Display Tree (Preorder)\n";
         cout << "0. Back to Main Menu\n";
 
         cout << "Enter choice: ";
@@ -115,8 +122,23 @@ void adminMenu(Graph &metro, BookingSystem &bookingSystem)
                 bookingSystem.displayBookings();
                 break;
 
+            case 5:
+                cout << "Enter Station ID to search: ";
+                cin >> id;
+
+                stationTree.searchStation(id);
+                break;
+
+            case 6:
+                stationTree.displayInorder();
+                break;
+
+            case 7:
+                stationTree.displayPreorder();
+                break;
+
             case 0:
-                cout << "Returning to main menu...\n";
+                cout << "Returning to Main Menu...\n";
                 break;
 
             default:
@@ -125,6 +147,7 @@ void adminMenu(Graph &metro, BookingSystem &bookingSystem)
 
     } while (choice != 0);
 }
+
 
 // Passenger panel
 void passengerMenu(Graph &metro, BookingSystem &bookingSystem)
@@ -247,14 +270,49 @@ void passengerMenu(Graph &metro, BookingSystem &bookingSystem)
 }
 
 // Main function
+// BST STATION LOADER
+void loadStationTree(StationTree &tree)
+{
+    tree.insertStation(1, "Harbor");
+    tree.insertStation(2, "Central");
+    tree.insertStation(3, "Museum");
+    tree.insertStation(4, "City Hall");
+    tree.insertStation(5, "Airport");
+    tree.insertStation(6, "College");
+    tree.insertStation(7, "Library");
+    tree.insertStation(8, "Hospital");
+    tree.insertStation(9, "Stadium");
+    tree.insertStation(10, "Tech Park");
+    tree.insertStation(11, "Old Town");
+    tree.insertStation(12, "Market");
+    tree.insertStation(13, "Zoo");
+    tree.insertStation(14, "Riverside");
+    tree.insertStation(15, "Garden");
+    tree.insertStation(16, "Lakeview");
+    tree.insertStation(17, "Terminal");
+    tree.insertStation(18, "Port");
+    tree.insertStation(19, "Bazaar");
+    tree.insertStation(20, "Hilltop");
+}
+
+
 int main()
 {
     Graph metro;
     BookingSystem bookingSystem;
+    StationTree stationTree;
 
+    // Load stations
     loadStations(metro);
+
+    // Load metro connections
     loadMetroLines(metro);
+
+    // Load pedestrian routes
     loadWalkingRoutes(metro);
+
+    // Load station tree
+    loadStationTree(stationTree);
 
     int choice;
 
@@ -275,7 +333,7 @@ int main()
         switch (choice)
         {
             case 1:
-                adminMenu(metro, bookingSystem);
+                adminMenu(metro, bookingSystem, stationTree);
                 break;
 
             case 2:
@@ -297,78 +355,6 @@ int main()
 
     } while (choice != 0);
 
-    // SEAT BOOKING SYSTEM
-
-    int bookingChoice;
-    int passengerID;
-    int fromStation;
-    int toStation;
-    int seatNumber;
-    int bookingID;
-
-    do
-    {
-        cout << "\n========== SUBWAYNAV BOOKING ==========\n";
-        cout << "1. View Available Seats\n";
-        cout << "2. Book a Seat\n";
-        cout << "3. Cancel Booking\n";
-        cout << "4. Display All Bookings\n";
-        cout << "0. Exit Booking System\n";
-
-        cout << "Enter choice: ";
-        cin >> bookingChoice;
-
-        switch (bookingChoice)
-        {
-            case 1:
-                cout << "Enter starting station ID: ";
-                cin >> fromStation;
-
-                cout << "Enter destination station ID: ";
-                cin >> toStation;
-
-                bookingSystem.displayAvailableSeats(fromStation, toStation);
-                break;
-
-            case 2:
-                cout << "Enter Passenger ID: ";
-                cin >> passengerID;
-
-                cout << "Enter starting station ID: ";
-                cin >> fromStation;
-
-                cout << "Enter destination station ID: ";
-                cin >> toStation;
-
-                bookingSystem.displayAvailableSeats(fromStation, toStation);
-
-                cout << "Enter seat number: ";
-                cin >> seatNumber;
-
-                bookingSystem.bookSeat(passengerID, fromStation,
-                                       toStation, seatNumber);
-                break;
-
-            case 3:
-                cout << "Enter Booking ID: ";
-                cin >> bookingID;
-
-                bookingSystem.cancelBooking(bookingID);
-                break;
-
-            case 4:
-                bookingSystem.displayBookings();
-                break;
-
-            case 0:
-                cout << "Leaving booking system...\n";
-                break;
-
-            default:
-                cout << "Invalid choice!\n";
-        }
-
-    } while (bookingChoice != 0);
-
     return 0;
 }
+
