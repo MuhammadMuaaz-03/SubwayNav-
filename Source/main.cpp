@@ -3,7 +3,6 @@
 #include <string>
 #include "../Include/graph.h"
 #include "../Include/booking.h"
-
 using namespace std;
 
 // Load all stations
@@ -297,6 +296,79 @@ int main()
         }
 
     } while (choice != 0);
+
+    // SEAT BOOKING SYSTEM
+
+    int bookingChoice;
+    int passengerID;
+    int fromStation;
+    int toStation;
+    int seatNumber;
+    int bookingID;
+
+    do
+    {
+        cout << "\n========== SUBWAYNAV BOOKING ==========\n";
+        cout << "1. View Available Seats\n";
+        cout << "2. Book a Seat\n";
+        cout << "3. Cancel Booking\n";
+        cout << "4. Display All Bookings\n";
+        cout << "0. Exit Booking System\n";
+
+        cout << "Enter choice: ";
+        cin >> bookingChoice;
+
+        switch (bookingChoice)
+        {
+            case 1:
+                cout << "Enter starting station ID: ";
+                cin >> fromStation;
+
+                cout << "Enter destination station ID: ";
+                cin >> toStation;
+
+                bookingSystem.displayAvailableSeats(fromStation, toStation);
+                break;
+
+            case 2:
+                cout << "Enter Passenger ID: ";
+                cin >> passengerID;
+
+                cout << "Enter starting station ID: ";
+                cin >> fromStation;
+
+                cout << "Enter destination station ID: ";
+                cin >> toStation;
+
+                bookingSystem.displayAvailableSeats(fromStation, toStation);
+
+                cout << "Enter seat number: ";
+                cin >> seatNumber;
+
+                bookingSystem.bookSeat(passengerID, fromStation,
+                                       toStation, seatNumber);
+                break;
+
+            case 3:
+                cout << "Enter Booking ID: ";
+                cin >> bookingID;
+
+                bookingSystem.cancelBooking(bookingID);
+                break;
+
+            case 4:
+                bookingSystem.displayBookings();
+                break;
+
+            case 0:
+                cout << "Leaving booking system...\n";
+                break;
+
+            default:
+                cout << "Invalid choice!\n";
+        }
+
+    } while (bookingChoice != 0);
 
     return 0;
 }
