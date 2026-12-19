@@ -2,6 +2,7 @@
 #include <iostream>
 #include "../Include/graph.h"
 #include "../Include/booking.h"
+#include "../Include/tree.h"
 using namespace std;
 
 void loadStations(Graph &metro)
@@ -71,14 +72,41 @@ void loadWalkingRoutes(Graph &metro)
     metro.addConnection(13, 18, 0.5, 7, 2);
 }
 
+// BST STATION LOADER
+void loadStationTree(StationTree &tree)
+{
+    tree.insertStation(1, "Harbor");
+    tree.insertStation(2, "Central");
+    tree.insertStation(3, "Museum");
+    tree.insertStation(4, "City Hall");
+    tree.insertStation(5, "Airport");
+    tree.insertStation(6, "College");
+    tree.insertStation(7, "Library");
+    tree.insertStation(8, "Hospital");
+    tree.insertStation(9, "Stadium");
+    tree.insertStation(10, "Tech Park");
+    tree.insertStation(11, "Old Town");
+    tree.insertStation(12, "Market");
+    tree.insertStation(13, "Zoo");
+    tree.insertStation(14, "Riverside");
+    tree.insertStation(15, "Garden");
+    tree.insertStation(16, "Lakeview");
+    tree.insertStation(17, "Terminal");
+    tree.insertStation(18, "Port");
+    tree.insertStation(19, "Bazaar");
+    tree.insertStation(20, "Hilltop");
+}
+
 int main()
 {
     Graph metro;
     BookingSystem bookingSystem;
+    StationTree stationTree;
 
     loadStations(metro);
     loadMetroLines(metro);
     loadWalkingRoutes(metro);
+    loadStationTree(stationTree);
 
     cout << "\n================================\n";
     cout << "       SUBWAYNAV SYSTEM\n";
@@ -98,6 +126,9 @@ int main()
     cout << "1. Close Station\n";
     cout << "2. Reopen Station\n";
     cout << "3. Display Station Status\n";
+    cout << "5. Search Station Using BST\n";
+    cout << "6. Display Stations (Inorder)\n";
+    cout << "7. Display Tree (Preorder)\n";
     cout << "0. Skip Admin Panel\n";
     cout << "Enter choice: ";
 
@@ -125,6 +156,23 @@ int main()
     else if (adminChoice == 3)
     {
         metro.displayStationStatus();
+    }
+    else if (adminChoice == 5)
+    {
+        int id;
+
+        cout << "Enter Station ID to search: ";
+        cin >> id;
+
+        stationTree.searchStation(id);
+    }
+    else if (adminChoice == 6)
+    {
+        stationTree.displayInorder();
+    }
+    else if (adminChoice == 7)
+    {
+        stationTree.displayPreorder();
     }
     else if (adminChoice != 0)
     {
