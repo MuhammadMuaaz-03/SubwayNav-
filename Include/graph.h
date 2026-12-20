@@ -32,6 +32,9 @@ public:
     void closeStation(int id, string reason);
     void openStation(int id);
     void displayStationStatus();
+
+    bool isValidStationID(int id);
+    int getValidStationID(string message);
 };
 
 #endif

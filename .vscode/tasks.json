@@ -1,24 +1,25 @@
+
 {
     "version": "2.0.0",
     "tasks": [
         {
             "label": "Build SubwayNav",
             "type": "shell",
-            "command": "g++",
+            "command": "C:/msys64/ucrt64/bin/g++.exe",
             "args": [
-                "-g",
-                "Source/main.cpp",
-                "Source/graphs.cpp",
-                "Source/booking.cpp",
-                "Source/admin.cpp",
-                "Source/networkData.cpp",
-                "Source/tree.cpp",
-                "Source/stations.cpp",
-                "Source/authentication.cpp",
-                "-I",
-                "Include",
+                "-Wall",
+                "-Wextra",
+                "-g3",
+                "${workspaceFolder}/Source/main.cpp",
+                "${workspaceFolder}/Source/graphs.cpp",
+                "${workspaceFolder}/Source/station.cpp",
+                "${workspaceFolder}/Source/booking.cpp",
+                "${workspaceFolder}/Source/tree.cpp",
+                "${workspaceFolder}/Source/admin.cpp",
+                "${workspaceFolder}/Source/authentication.cpp",
+                "${workspaceFolder}/Source/networkData.cpp",
                 "-o",
-                "${workspaceFolder}/SubwayNav.exe"
+                "${workspaceFolder}/Source/output/main.exe"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"

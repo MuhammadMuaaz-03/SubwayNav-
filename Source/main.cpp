@@ -8,6 +8,8 @@
 #include "../Include/admin.h"
 #include "../Include/networkData.h"
 #include "../Include/authentication.h"
+#include "../Include/stations.h"
+
 
 using namespace std;
 
@@ -98,11 +100,10 @@ void passengerMenu(Graph &metro, BookingSystem &bookingSystem,
         switch (choice)
         {
             case 1:
-                cout << "Enter Starting Station ID: ";
-                cin >> fromStation;
+               fromStation = metro.getValidStationID("Enter Starting Station ID: ");
 
-                cout << "Enter Destination Station ID: ";
-                cin >> toStation;
+               toStation = metro.getValidStationID("Enter Destination Station ID: ");
+
 
                 cout << "Include Pedestrian Routes?\n";
                 cout << "1. Yes\n";
@@ -125,11 +126,9 @@ void passengerMenu(Graph &metro, BookingSystem &bookingSystem,
                 break;
 
             case 2:
-                cout << "Enter Starting Station ID: ";
-                cin >> fromStation;
+               fromStation = metro.getValidStationID("Enter Starting Station ID: ");
 
-                cout << "Enter Destination Station ID: ";
-                cin >> toStation;
+               toStation = metro.getValidStationID("Enter Destination Station ID: ");
 
                 bookingSystem.displayAvailableSeats(
                     fromStation, toStation
@@ -137,11 +136,10 @@ void passengerMenu(Graph &metro, BookingSystem &bookingSystem,
                 break;
 
             case 3:
-                cout << "Enter Starting Station ID: ";
-                cin >> fromStation;
+               fromStation = metro.getValidStationID("Enter Starting Station ID: ");
 
-                cout << "Enter Destination Station ID: ";
-                cin >> toStation;
+               toStation = metro.getValidStationID("Enter Destination Station ID: ");
+
 
                 bookingSystem.displayAvailableSeats(
                     fromStation, toStation

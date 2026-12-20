@@ -1,4 +1,6 @@
 #include <iomanip>
+#include <iostream>
+#include <string>
 #include "../Include/graph.h"
 
 Graph::Graph()
@@ -49,8 +51,8 @@ void Graph::addConnection(int from, int to,
         return;
     }
 
-    addEdge(source, to, distance, time, mode);
-    addEdge(destination, from, distance, time, mode);
+    addEdge(source, stations[destination].id, distance, time, mode);
+    addEdge(destination, stations[source].id, distance, time, mode);
 
     cout << "Connection added: "
          << stations[source].name << " <-> "
@@ -226,4 +228,41 @@ void Graph::displayConnections()
     }
 }
 
+bool Graph::isValidStationID(int id)
+{
+    return findStationIndex(id) != -1;
+}
 
+int Graph::getValidStationID(string message)
+{
+    string input;
+
+    while (true)
+    {
+        cout << message;
+        cin >> input;
+
+        try
+        {
+            size_t pos;
+            int id = stoi(input, &pos);
+
+            if (pos != input.length())
+            {
+                cout << "Invalid input! Enter numbers only.\n";
+                continue;
+            }
+
+            if (isValidStationID(id))
+            {
+                return id;
+            }
+
+            cout << "Invalid Station ID! Station does not exist.\n";
+        }
+        catch (...)
+        {
+            cout << "Invalid input! Enter a numeric Station ID.\n";
+        }
+    }
+}
