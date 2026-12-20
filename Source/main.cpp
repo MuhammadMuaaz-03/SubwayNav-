@@ -85,7 +85,7 @@ void adminMenu(Graph &metro, BookingSystem &bookingSystem,
         cout << "2. Reopen Station\n";
         cout << "3. Display Station Status\n";
         cout << "4. View All Bookings\n";
-        cout << "5. Search Station Using BST\n";
+        cout << "5. Search Station\n";
         cout << "0. Back to Main Menu\n";
 
         cout << "Enter choice: ";

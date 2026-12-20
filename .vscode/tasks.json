@@ -13,7 +13,7 @@
                 "Source/admin.cpp",
                 "Source/networkData.cpp",
                 "Source/tree.cpp",
-                "Source/station.cpp",
+                "Source/stations.cpp",
                 "-I",
                 "Include",
                 "-o",
