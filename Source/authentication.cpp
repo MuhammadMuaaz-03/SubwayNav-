@@ -21,13 +21,17 @@ bool Authentication::registerPassenger()
 
     cout << "\n========== PASSENGER REGISTRATION ==========\n";
 
-    cout << "Enter New Passenger Name: ";
+    cout << "Enter New Passenger ID: ";
     cin >> id;
 
-     // Validate admin ID first
-    if (id != adminID)
+    // Check whether input is a valid number
+    if (cin.fail())
     {
-        cout << "\nInvalid Admin ID!\n";
+        cout << "\nInvalid ID! Please enter numbers only.\n";
+
+        cin.clear();
+        cin.ignore(10000, '\n');
+
         return false;
     }
 
@@ -78,15 +82,22 @@ bool Authentication::passengerLogin(int &passengerID)
 
     cout << "\n========== PASSENGER LOGIN ==========\n";
 
-    cout << "Enter Passenger ID: ";
+   
+
+    cout << "Enter New Passenger ID: ";
     cin >> enteredID;
 
-     // Validate admin ID first
-    if (enteredID != adminID)
+    // Check whether input is a valid number
+    if (cin.fail())
     {
-        cout << "\nInvalid Admin ID!\n";
+        cout << "\nInvalid ID! Please enter numbers only.\n";
+
+        cin.clear();
+        cin.ignore(10000, '\n');
+
         return false;
     }
+  
 
     ifstream file("Data/passengers.txt");
 
