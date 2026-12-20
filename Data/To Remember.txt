@@ -1,0 +1,3 @@
+052 admin123
+g++ -Wall -Wextra -g3 Source/*.cpp -o Source/output/main.exe
+.\Source\output\main.exe
