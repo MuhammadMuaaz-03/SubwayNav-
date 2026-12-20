@@ -86,8 +86,6 @@ void adminMenu(Graph &metro, BookingSystem &bookingSystem,
         cout << "3. Display Station Status\n";
         cout << "4. View All Bookings\n";
         cout << "5. Search Station Using BST\n";
-        cout << "6. Display Stations (Inorder)\n";
-        cout << "7. Display Tree (Preorder)\n";
         cout << "0. Back to Main Menu\n";
 
         cout << "Enter choice: ";
@@ -113,14 +111,6 @@ void adminMenu(Graph &metro, BookingSystem &bookingSystem,
 
             case 5:
                 admin.searchStation(stationTree);
-                break;
-
-            case 6:
-                admin.displayInorder(stationTree);
-                break;
-
-            case 7:
-                admin.displayPreorder(stationTree);
                 break;
 
             case 0:

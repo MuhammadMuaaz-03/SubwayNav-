@@ -56,14 +56,4 @@ void Admin::searchStation(StationTree &stationTree)
     stationTree.searchStation(id);
 }
 
-// Display Inorder
-void Admin::displayInorder(StationTree &stationTree)
-{
-    stationTree.displayInorder();
-}
 
-// Display Preorder
-void Admin::displayPreorder(StationTree &stationTree)
-{
-    stationTree.displayPreorder();
-}

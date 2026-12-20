@@ -19,9 +19,9 @@ public:
 
     void searchStation(StationTree &stationTree);
 
-    void displayInorder(StationTree &stationTree);
+    
 
-    void displayPreorder(StationTree &stationTree);
+    
 };
 
 #endif
