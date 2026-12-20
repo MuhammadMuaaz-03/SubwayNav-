@@ -10,7 +10,7 @@ using namespace std;
 class Authentication
 {
 private:
-    string adminID;
+    int adminID;
     string adminPassword;
 
 public:

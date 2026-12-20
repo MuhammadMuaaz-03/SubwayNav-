@@ -9,7 +9,7 @@ using namespace std;
 // Constructor: Predefined admin credentials
 Authentication::Authentication()
 {
-    adminID = "052";
+    adminID = 052;
     adminPassword = "admin123";
 }
 
@@ -23,6 +23,13 @@ bool Authentication::registerPassenger()
 
     cout << "Enter New Passenger Name: ";
     cin >> id;
+
+     // Validate admin ID first
+    if (id != adminID)
+    {
+        cout << "\nInvalid Admin ID!\n";
+        return false;
+    }
 
     cout << "Enter Password: ";
     cin >> password;
@@ -74,6 +81,13 @@ bool Authentication::passengerLogin(int &passengerID)
     cout << "Enter Passenger ID: ";
     cin >> enteredID;
 
+     // Validate admin ID first
+    if (enteredID != adminID)
+    {
+        cout << "\nInvalid Admin ID!\n";
+        return false;
+    }
+
     ifstream file("Data/passengers.txt");
 
     if (!file)
@@ -123,7 +137,7 @@ bool Authentication::passengerLogin(int &passengerID)
 // Admin Login
 bool Authentication::adminLogin()
 {
-    string id;
+    int id;
     string password;
 
     cout << "\n========== ADMIN LOGIN ==========\n";
