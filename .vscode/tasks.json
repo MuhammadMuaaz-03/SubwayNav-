@@ -16,16 +16,16 @@
                 "-I",
                 "Include",
                 "-o",
-                "SubwayNav.exe"
+                "${workspaceFolder}/SubwayNav.exe"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
             },
+            "problemMatcher": ["$gcc"],
             "group": {
                 "kind": "build",
                 "isDefault": true
-            },
-            "problemMatcher": ["$gcc"]
+            }
         }
     ]
 }
