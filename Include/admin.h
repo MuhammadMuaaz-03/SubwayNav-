@@ -19,7 +19,7 @@ public:
 
     void searchStation(StationTree &stationTree);
 
-    
+    void viewPassengerAccounts();
 
     
 };

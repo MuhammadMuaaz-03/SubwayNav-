@@ -56,4 +56,33 @@ void Admin::searchStation(StationTree &stationTree)
     stationTree.searchStation(id);
 }
 
+#include <iostream>
+#include <fstream>
+#include <iomanip>
+using namespace std;
 
+void Admin::viewPassengerAccounts()
+{
+    ifstream file("Data/passengers.txt");
+
+    if (!file.is_open())
+    {
+        cout << "Unable to open passenger accounts file!\n";
+        return;
+    }
+
+    int passengerID;
+    string password;
+
+    cout << "\n========== PASSENGER ACCOUNTS ==========\n";
+    cout << left << setw(20) << "Passenger ID"
+         << "Password\n";
+
+    while (file >> passengerID >> password)
+    {
+        cout << left << setw(20) << passengerID
+             << "********\n";
+    }
+
+    file.close();
+}

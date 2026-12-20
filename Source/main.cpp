@@ -1,78 +1,17 @@
 
 #include <iostream>
 #include <string>
+
 #include "../Include/graph.h"
 #include "../Include/booking.h"
 #include "../Include/tree.h"
 #include "../Include/admin.h"
 #include "../Include/networkData.h"
+#include "../Include/authentication.h"
+
 using namespace std;
 
-// Load all stations
-void loadStations(Graph &metro)
-{
-    metro.addStation(1, "Harbor");
-    metro.addStation(2, "Central");
-    metro.addStation(3, "Museum");
-    metro.addStation(4, "City Hall");
-    metro.addStation(5, "Airport");
-
-    metro.addStation(6, "College");
-    metro.addStation(7, "Library");
-    metro.addStation(8, "Hospital");
-    metro.addStation(9, "Stadium");
-    metro.addStation(10, "Tech Park");
-
-    metro.addStation(11, "Old Town");
-    metro.addStation(12, "Market");
-    metro.addStation(13, "Zoo");
-    metro.addStation(14, "Riverside");
-    metro.addStation(15, "Garden");
-
-    metro.addStation(16, "Lakeview");
-    metro.addStation(17, "Terminal");
-    metro.addStation(18, "Port");
-    metro.addStation(19, "Bazaar");
-    metro.addStation(20, "Hilltop");
-}
-
-// Load metro connections
-void loadMetroLines(Graph &metro)
-{
-    metro.addConnection(1, 2, 2.5, 5, 1);
-    metro.addConnection(2, 3, 3.0, 6, 1);
-    metro.addConnection(3, 4, 2.0, 4, 1);
-    metro.addConnection(4, 5, 6.0, 10, 1);
-
-    metro.addConnection(6, 7, 1.8, 4, 1);
-    metro.addConnection(7, 8, 2.4, 5, 1);
-    metro.addConnection(8, 9, 2.1, 4, 1);
-    metro.addConnection(9, 10, 3.2, 6, 1);
-
-    metro.addConnection(11, 12, 2.0, 4, 1);
-    metro.addConnection(12, 13, 1.6, 3, 1);
-    metro.addConnection(13, 14, 2.3, 5, 1);
-    metro.addConnection(14, 15, 2.7, 5, 1);
-
-    metro.addConnection(16, 17, 1.7, 4, 1);
-    metro.addConnection(17, 18, 2.0, 4, 1);
-    metro.addConnection(18, 19, 1.5, 3, 1);
-    metro.addConnection(19, 20, 1.9, 4, 1);
-}
-
-// Load pedestrian connections
-void loadWalkingRoutes(Graph &metro)
-{
-    metro.addConnection(1, 6, 0.6, 8, 2);
-    metro.addConnection(3, 8, 0.4, 5, 2);
-    metro.addConnection(5, 10, 0.8, 10, 2);
-    metro.addConnection(11, 16, 0.7, 9, 2);
-    metro.addConnection(13, 18, 0.5, 7, 2);
-}
-
 // Admin panel
-
-
 void adminMenu(Graph &metro, BookingSystem &bookingSystem,
                StationTree &stationTree, Admin &admin)
 {
@@ -86,6 +25,7 @@ void adminMenu(Graph &metro, BookingSystem &bookingSystem,
         cout << "3. Display Station Status\n";
         cout << "4. View All Bookings\n";
         cout << "5. Search Station\n";
+        cout << "6. View Passenger Accounts\n";
         cout << "0. Back to Main Menu\n";
 
         cout << "Enter choice: ";
@@ -113,6 +53,10 @@ void adminMenu(Graph &metro, BookingSystem &bookingSystem,
                 admin.searchStation(stationTree);
                 break;
 
+            case 6:
+                admin.viewPassengerAccounts();;
+                break;
+
             case 0:
                 cout << "Returning to Main Menu...\n";
                 break;
@@ -125,36 +69,28 @@ void adminMenu(Graph &metro, BookingSystem &bookingSystem,
 }
 
 
-
 // Passenger panel
-void passengerMenu(Graph &metro, BookingSystem &bookingSystem)
+void passengerMenu(Graph &metro, BookingSystem &bookingSystem,
+                   int passengerID)
 {
     int choice;
-    int passengerID;
     int fromStation;
     int toStation;
     int seatNumber;
     int bookingID;
     int walkingChoice;
 
-    cout << "\nEnter your Passenger ID: ";
-    cin >> passengerID;
-
-    if (passengerID <= 0)
-    {
-        cout << "Invalid Passenger ID!\n";
-        return;
-    }
-
     do
     {
         cout << "\n========== PASSENGER PANEL ==========\n";
+        cout << "Welcome Passenger: " << passengerID << endl;
+
         cout << "1. Find Shortest Route\n";
         cout << "2. View Available Seats\n";
         cout << "3. Book a Seat\n";
         cout << "4. Cancel Booking\n";
         cout << "5. View My Bookings\n";
-        cout << "0. Back to Main Menu\n";
+        cout << "0. Logout\n";
 
         cout << "Enter choice: ";
         cin >> choice;
@@ -236,7 +172,7 @@ void passengerMenu(Graph &metro, BookingSystem &bookingSystem)
                 break;
 
             case 0:
-                cout << "Returning to main menu...\n";
+                cout << "Logging out...\n";
                 break;
 
             default:
@@ -246,47 +182,70 @@ void passengerMenu(Graph &metro, BookingSystem &bookingSystem)
     } while (choice != 0);
 }
 
-// Main function
-// BST STATION LOADER
-void loadStationTree(StationTree &tree)
+
+// Passenger registration and login menu
+void passengerAccess(Authentication &auth, Graph &metro,
+                     BookingSystem &bookingSystem)
 {
-    tree.insertStation(1, "Harbor");
-    tree.insertStation(2, "Central");
-    tree.insertStation(3, "Museum");
-    tree.insertStation(4, "City Hall");
-    tree.insertStation(5, "Airport");
-    tree.insertStation(6, "College");
-    tree.insertStation(7, "Library");
-    tree.insertStation(8, "Hospital");
-    tree.insertStation(9, "Stadium");
-    tree.insertStation(10, "Tech Park");
-    tree.insertStation(11, "Old Town");
-    tree.insertStation(12, "Market");
-    tree.insertStation(13, "Zoo");
-    tree.insertStation(14, "Riverside");
-    tree.insertStation(15, "Garden");
-    tree.insertStation(16, "Lakeview");
-    tree.insertStation(17, "Terminal");
-    tree.insertStation(18, "Port");
-    tree.insertStation(19, "Bazaar");
-    tree.insertStation(20, "Hilltop");
+    int choice;
+    int passengerID;
+
+    do
+    {
+        cout << "\n========== PASSENGER ACCESS ==========\n";
+        cout << "1. Register New Account\n";
+        cout << "2. Login to Existing Account\n";
+        cout << "0. Back to Main Menu\n";
+
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+            case 1:
+                auth.registerPassenger();
+                break;
+
+            case 2:
+                if (auth.passengerLogin(passengerID))
+                {
+                    passengerMenu(
+                        metro,
+                        bookingSystem,
+                        passengerID
+                    );
+                }
+                break;
+
+            case 0:
+                cout << "Returning to Main Menu...\n";
+                break;
+
+            default:
+                cout << "Invalid choice!\n";
+        }
+
+    } while (choice != 0);
 }
 
 
+// Main function
 int main()
 {
     Admin admin;
     Graph metro;
     BookingSystem bookingSystem;
     StationTree stationTree;
-
     NetworkData networkData;
+    Authentication auth;
 
-if (!networkData.loadNetwork(metro, stationTree))
-{
-    cout << "Failed to load SubwayNav data!\n";
-    return 1;
-}
+    // Load network data
+    if (!networkData.loadNetwork(metro, stationTree))
+    {
+        cout << "Failed to load SubwayNav data!\n";
+        return 1;
+    }
+
     int choice;
 
     do
@@ -295,8 +254,8 @@ if (!networkData.loadNetwork(metro, stationTree))
         cout << "           SUBWAYNAV SYSTEM\n";
         cout << "====================================\n";
 
-        cout << "1. Admin Panel\n";
-        cout << "2. Passenger Panel\n";
+        cout << "1. Passenger\n";
+        cout << "2. Admin\n";
         cout << "3. Display Metro Network\n";
         cout << "0. Exit\n";
 
@@ -306,11 +265,23 @@ if (!networkData.loadNetwork(metro, stationTree))
         switch (choice)
         {
             case 1:
-                adminMenu(metro, bookingSystem, stationTree, admin);
+                passengerAccess(
+                    auth,
+                    metro,
+                    bookingSystem
+                );
                 break;
 
             case 2:
-                passengerMenu(metro, bookingSystem);
+                if (auth.adminLogin())
+                {
+                    adminMenu(
+                        metro,
+                        bookingSystem,
+                        stationTree,
+                        admin
+                    );
+                }
                 break;
 
             case 3:
@@ -330,4 +301,3 @@ if (!networkData.loadNetwork(metro, stationTree))
 
     return 0;
 }
-
