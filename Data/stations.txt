@@ -1,0 +1,21 @@
+
+1 Harbor
+2 Central
+3 Museum
+4 City Hall
+5 Airport
+6 College
+7 Library
+8 Hospital
+9 Stadium
+10 Tech Park
+11 Old Town
+12 Market
+13 Zoo
+14 Riverside
+15 Garden
+16 Lakeview
+17 Terminal
+18 Port
+19 Bazaar
+20 Hilltop

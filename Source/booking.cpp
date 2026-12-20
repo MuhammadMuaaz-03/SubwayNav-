@@ -1,11 +1,17 @@
 
 #include "../Include/booking.h"
+#include <iostream>
+#include <fstream>
+#include "../Include/booking.h"
 
 BookingSystem::BookingSystem()
 {
     bookingCount = 0;
     nextBookingID = 1;
+
+    loadFromFile();
 }
+
 
 void BookingSystem::displayAvailableSeats(int from, int to)
 {
@@ -77,6 +83,7 @@ void BookingSystem::bookSeat(int passengerID, int from,
 
     nextBookingID++;
     bookingCount++;
+    saveToFile();
 }
 
 void BookingSystem::cancelBooking(int bookingID)
@@ -87,6 +94,8 @@ void BookingSystem::cancelBooking(int bookingID)
             bookings[i].isActive)
         {
             bookings[i].isActive = false;
+
+            saveToFile();
 
             cout << "Booking cancelled successfully!\n";
             return;
@@ -121,6 +130,7 @@ void BookingSystem::displayBookings()
     }
 }
 
+
 void BookingSystem::displayPassengerBookings(int passengerID)
 {
     bool found = false;
@@ -148,3 +158,63 @@ void BookingSystem::displayPassengerBookings(int passengerID)
     if (!found)
         cout << "No bookings found for this passenger.\n";
 }
+
+
+
+void BookingSystem::loadFromFile()
+{
+    ifstream file("Data/booking.txt");
+
+    if (!file.is_open())
+        return;
+
+    while (bookingCount < MAX_BOOKINGS &&
+           file >> bookings[bookingCount].bookingID     
+                >> bookings[bookingCount].passengerID
+                >> bookings[bookingCount].fromStation
+                >> bookings[bookingCount].toStation
+                >> bookings[bookingCount].seatNumber
+                >> bookings[bookingCount].isActive)
+    {
+        if (bookings[bookingCount].bookingID >= nextBookingID)
+        {
+            nextBookingID =
+                bookings[bookingCount].bookingID + 1;
+        }
+
+        bookingCount++;
+    }
+
+    file.close();
+
+    cout << "Bookings loaded: " << bookingCount << endl;
+}
+
+
+
+
+void BookingSystem::saveToFile()
+{
+    ofstream file("Data/booking.txt");
+
+    if (!file.is_open())
+    {
+        cout << "Error saving bookings!\n";
+        return;
+    }
+
+    for (int i = 0; i < bookingCount; i++)
+    {
+        file << bookings[i].bookingID << " "
+             << bookings[i].passengerID << " "
+             << bookings[i].fromStation << " "
+             << bookings[i].toStation << " "
+             << bookings[i].seatNumber << " "
+             << bookings[i].isActive << endl;
+    }
+
+    file.close();
+
+    cout << "Bookings saved successfully!\n";
+}
+

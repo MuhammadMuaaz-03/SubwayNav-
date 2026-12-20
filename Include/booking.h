@@ -3,6 +3,7 @@
 #define BOOKING_H
 
 #include <iostream>
+#include <fstream>
 using namespace std;
 
 #define MAX_BOOKINGS 100
@@ -25,6 +26,9 @@ private:
     int bookingCount;
     int nextBookingID;
 
+    void saveToFile();
+    void loadFromFile();
+
 public:
     BookingSystem();
 
@@ -41,5 +45,3 @@ public:
 };
 
 #endif
-
-

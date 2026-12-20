@@ -4,6 +4,8 @@
 #include "../Include/graph.h"
 #include "../Include/booking.h"
 #include "../Include/tree.h"
+#include "../Include/admin.h"
+#include "../Include/networkData.h"
 using namespace std;
 
 // Load all stations
@@ -70,13 +72,11 @@ void loadWalkingRoutes(Graph &metro)
 
 // Admin panel
 
+
 void adminMenu(Graph &metro, BookingSystem &bookingSystem,
-               StationTree &stationTree)
+               StationTree &stationTree, Admin &admin)
 {
     int choice;
-    int stationID;
-    int id;
-    string reason;
 
     do
     {
@@ -96,45 +96,31 @@ void adminMenu(Graph &metro, BookingSystem &bookingSystem,
         switch (choice)
         {
             case 1:
-                cout << "Enter Station ID: ";
-                cin >> stationID;
-
-                cin.ignore();
-
-                cout << "Enter closure reason: ";
-                getline(cin, reason);
-
-                metro.closeStation(stationID, reason);
+                admin.closeStation(metro);
                 break;
 
             case 2:
-                cout << "Enter Station ID: ";
-                cin >> stationID;
-
-                metro.openStation(stationID);
+                admin.reopenStation(metro);
                 break;
 
             case 3:
-                metro.displayStationStatus();
+                admin.displayStationStatus(metro);
                 break;
 
             case 4:
-                bookingSystem.displayBookings();
+                admin.viewAllBookings(bookingSystem);
                 break;
 
             case 5:
-                cout << "Enter Station ID to search: ";
-                cin >> id;
-
-                stationTree.searchStation(id);
+                admin.searchStation(stationTree);
                 break;
 
             case 6:
-                stationTree.displayInorder();
+                admin.displayInorder(stationTree);
                 break;
 
             case 7:
-                stationTree.displayPreorder();
+                admin.displayPreorder(stationTree);
                 break;
 
             case 0:
@@ -147,6 +133,7 @@ void adminMenu(Graph &metro, BookingSystem &bookingSystem,
 
     } while (choice != 0);
 }
+
 
 
 // Passenger panel
@@ -298,22 +285,18 @@ void loadStationTree(StationTree &tree)
 
 int main()
 {
+    Admin admin;
     Graph metro;
     BookingSystem bookingSystem;
     StationTree stationTree;
 
-    // Load stations
-    loadStations(metro);
+    NetworkData networkData;
 
-    // Load metro connections
-    loadMetroLines(metro);
-
-    // Load pedestrian routes
-    loadWalkingRoutes(metro);
-
-    // Load station tree
-    loadStationTree(stationTree);
-
+if (!networkData.loadNetwork(metro, stationTree))
+{
+    cout << "Failed to load SubwayNav data!\n";
+    return 1;
+}
     int choice;
 
     do
@@ -333,7 +316,7 @@ int main()
         switch (choice)
         {
             case 1:
-                adminMenu(metro, bookingSystem, stationTree);
+                adminMenu(metro, bookingSystem, stationTree, admin);
                 break;
 
             case 2:
