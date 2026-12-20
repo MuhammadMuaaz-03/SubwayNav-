@@ -9,20 +9,20 @@ using namespace std;
 // Constructor: Predefined admin credentials
 Authentication::Authentication()
 {
-    adminID = "9001";
+    adminID = "052";
     adminPassword = "admin123";
 }
 
 // Passenger Registration
 bool Authentication::registerPassenger()
 {
-    int name;
+    int id;
     string password;
 
     cout << "\n========== PASSENGER REGISTRATION ==========\n";
 
     cout << "Enter New Passenger Name: ";
-    cin >> name;
+    cin >> id;
 
     cout << "Enter Password: ";
     cin >> password;
@@ -35,7 +35,7 @@ bool Authentication::registerPassenger()
 
     while (checkFile >> savedID >> savedPassword)
     {
-        if (savedID == name)
+        if (savedID == id)
         {
             cout << "\nPassenger ID already exists!\n";
             checkFile.close();
@@ -54,7 +54,7 @@ bool Authentication::registerPassenger()
         return false;
     }
 
-    file << name << " " << password << endl;
+    file << id << " " << password << endl;
 
     file.close();
 
@@ -66,16 +66,13 @@ bool Authentication::registerPassenger()
 // Passenger Login
 bool Authentication::passengerLogin(int &passengerID)
 {
-    int name;
+    int enteredID;
     string password;
 
     cout << "\n========== PASSENGER LOGIN ==========\n";
 
-    cout << "Enter Passenger Name: ";
-    cin >> name;
-
-    cout << "Enter Password: ";
-    cin >> password;
+    cout << "Enter Passenger ID: ";
+    cin >> enteredID;
 
     ifstream file("Data/passengers.txt");
 
@@ -87,25 +84,39 @@ bool Authentication::passengerLogin(int &passengerID)
 
     int savedID;
     string savedPassword;
+    bool idFound = false;
 
+    // Check whether passenger ID exists
     while (file >> savedID >> savedPassword)
     {
-        if (savedID == name && savedPassword == password)
+        if (savedID == enteredID)
         {
-            passengerID = name;
-
-            file.close();
-
-            cout << "\nLogin successful!\n";
-
-            return true;
+            idFound = true;
+            break;
         }
     }
 
     file.close();
 
-    cout << "\nInvalid Passenger name or Password!\n";
+    if (!idFound)
+    {
+        cout << "\nInvalid Passenger ID!\n";
+        return false;
+    }
 
+    // Ask password only if ID exists
+    cout << "Enter Password: ";
+    cin >> password;
+
+    if (password == savedPassword)
+    {
+        passengerID = enteredID;
+
+        cout << "\nLogin successful!\n";
+        return true;
+    }
+
+    cout << "\nIncorrect Password!\n";
     return false;
 }
 
@@ -120,16 +131,22 @@ bool Authentication::adminLogin()
     cout << "Enter Admin ID: ";
     cin >> id;
 
+    // Validate admin ID first
+    if (id != adminID)
+    {
+        cout << "\nInvalid Admin ID!\n";
+        return false;
+    }
+
     cout << "Enter Password: ";
     cin >> password;
 
-    if (id == "052" && password == "1947")
+    if (password == adminPassword)
     {
         cout << "\nAdmin login successful!\n";
         return true;
     }
 
-    cout << "\nInvalid Admin ID or Password!\n";
-
+    cout << "\nIncorrect Admin Password!\n";
     return false;
 }

@@ -43,9 +43,7 @@ void Graph::addConnection(int from, int to,
     int source = findStationIndex(from);
     int destination = findStationIndex(to);
 
-    if (source == -1 || destination == -1 ||
-        from == to || distance <= 0 || time <= 0 ||
-        (mode != 1 && mode != 2))
+    if (source == -1 || destination == -1 ||from == to || distance <= 0 || time <= 0 || (mode != 1 && mode != 2))
     {
         cout << "Invalid connection!\n";
         return;

@@ -227,6 +227,45 @@ void passengerAccess(Authentication &auth, Graph &metro,
 }
 
 
+void displayStructuredNetwork()
+{
+    cout << "\n============================================\n";
+    cout << "       SUBWAYNAV STRUCTURED NETWORK\n";
+    cout << "============================================\n";
+
+    cout << "\n[ RED LINE - SUBWAY ]\n";
+    cout << "Harbor (1) -> Central (2) -> Museum (3) "
+         << "-> City Hall (4) -> Airport (5)\n";
+
+    cout << "\n[ BLUE LINE - SUBWAY ]\n";
+    cout << "College (6) -> Library (7) -> Hospital (8) "
+         << "-> Stadium (9) -> Tech Park (10)\n";
+
+    cout << "\n[ GREEN LINE - SUBWAY ]\n";
+    cout << "Old Town (11) -> Market (12) -> Zoo (13) "
+         << "-> Riverside (14) -> Garden (15)\n";
+
+    cout << "\n[ ORANGE LINE - SUBWAY ]\n";
+    cout << "Lakeview (16) -> Terminal (17) -> Port (18) "
+         << "-> Bazaar (19) -> Hilltop (20)\n";
+
+    cout << "\n============================================\n";
+    cout << "       PEDESTRIAN PASSAGES\n";
+    cout << "============================================\n";
+
+    cout << "Harbor (1) <----> College (6) [0.6 km]\n";
+    cout << "Museum (3) <----> Hospital (8) [0.4 km]\n";
+    cout << "Airport (5) <----> Tech Park (10) [0.8 km]\n";
+    cout << "Old Town (11) <----> Lakeview (16) [0.7 km]\n";
+    cout << "Zoo (13) <----> Port (18) [0.5 km]\n";
+
+    cout << "\n============================================\n";
+    cout << "LEGEND:\n";
+    cout << "Mode 1 = Subway Route\n";
+    cout << "Mode 2 = Pedestrian Route\n";
+    cout << "============================================\n";
+}
+
 // Main function
 int main()
 {
@@ -255,6 +294,7 @@ int main()
         cout << "1. Passenger\n";
         cout << "2. Admin\n";
         cout << "3. Display Metro Network\n";
+        cout << "4. Display Structured Route Diagram\n";
         cout << "0. Exit\n";
 
         cout << "\nEnter your choice: ";
@@ -287,6 +327,10 @@ int main()
                 metro.displayConnections();
                 break;
 
+            case 4:
+                displayStructuredNetwork();
+                break;
+                
             case 0:
                 cout << "\nThank you for using SubwayNav!\n";
                 break;
