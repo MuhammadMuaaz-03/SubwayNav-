@@ -84,7 +84,7 @@ bool Authentication::passengerLogin(int &passengerID)
 
    
 
-    cout << "Enter New Passenger ID: ";
+    cout << "Enter Passenger ID: ";
     cin >> enteredID;
 
     // Check whether input is a valid number
@@ -155,6 +155,17 @@ bool Authentication::adminLogin()
 
     cout << "Enter Admin ID: ";
     cin >> id;
+    
+    // Check whether input is a valid number
+    if (cin.fail())
+    {
+        cout << "\nInvalid ID! Please enter numbers only.\n";
+
+        cin.clear();
+        cin.ignore(10000, '\n');
+
+        return false;
+    }
 
     // Validate admin ID first
     if (id != adminID)
